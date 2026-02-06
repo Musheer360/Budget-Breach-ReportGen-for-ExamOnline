@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExamOnline - Budget Breach Analysis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #003366;
+            --primary-light: #004d99;
+            --primary-dark: #002244;
+            --accent: #cc0000;
+            --accent-light: #ff3333;
+            --success: #28a745;
+            --warning: #ffc107;
+            --gray-100: #f8f9fa;
+            --gray-200: #e9ecef;
+            --gray-300: #dee2e6;
+            --gray-600: #6c757d;
+            --gray-800: #343a40;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ed 100%);
+            min-height: 100vh;
+            color: var(--gray-800);
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .header-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: #66b3ff;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            font-weight: 300;
+            opacity: 0.9;
+            margin-bottom: 16px;
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 700px;
+            margin: -30px auto 40px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--gray-200);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--gray-200);
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 16px;
+            color: var(--white);
+            font-size: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .card-subtitle {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+            margin-top: 2px;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            color: var(--gray-800);
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        label .required {
+            color: var(--accent);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--gray-300);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.2s ease;
+            background: var(--white);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(0, 51, 102, 0.1);
+        }
+
+        input::placeholder {
+            color: var(--gray-600);
+        }
+
+        /* Month Selectors */
+        .month-selectors {
+            display: flex;
+            gap: 16px;
+        }
+
+        .month-group {
+            flex: 1;
+        }
+
+        .month-group label {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+        }
+
+        .month-select-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .month-select-row select {
+            flex: 1;
+        }
+
+        /* Info Box */
+        .info-box {
+            background: linear-gradient(135deg, #e8f4fc 0%, #d6eaf8 100%);
+            border-left: 4px solid var(--primary);
+            padding: 16px 20px;
+            border-radius: 0 10px 10px 0;
+            margin-bottom: 20px;
+        }
+
+        .info-box p {
+            font-size: 0.9rem;
+            color: var(--primary-dark);
+            line-height: 1.6;
+        }
+
+        .info-box strong {
+            color: var(--primary);
+        }
+
+        /* Warning Box */
+        .warning-box {
+            background: linear-gradient(135deg, #fff8e6 0%, #fff3cd 100%);
+            border-left: 4px solid var(--warning);
+            padding: 16px 20px;
+            border-radius: 0 10px 10px 0;
+            margin-bottom: 20px;
+        }
+
+        .warning-box p {
+            font-size: 0.9rem;
+            color: #856404;
+            line-height: 1.6;
+        }
+
+        /* Auth Methods */
+        .auth-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid var(--gray-300);
+            border-radius: 10px;
+            background: var(--white);
+            cursor: pointer;
+            text-align: center;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            color: var(--gray-600);
+        }
+
+        .auth-tab:hover {
+            border-color: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .auth-tab.active {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+        }
+
+        .auth-content {
+            display: none;
+        }
+
+        .auth-content.active {
+            display: block;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--gray-100);
+        }
+
+        .btn-generate {
+            width: 100%;
+            padding: 18px 24px;
+            font-size: 1.1rem;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+        }
+
+        .btn-generate:hover {
+            background: linear-gradient(135deg, #b30000 0%, var(--accent) 100%);
+        }
+
+        .btn-download {
+            gap: 6px;
+            padding: 10px 16px;
+            font-size: 0.9rem;
+        }
+
+        /* Status Messages */
+        .status {
+            padding: 16px 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            font-weight: 500;
+            display: none;
+        }
+
+        .status.show {
+            display: block;
+        }
+
+        .status.loading {
+            background: linear-gradient(135deg, #e8f4fc 0%, #d6eaf8 100%);
+            color: var(--primary);
+            border: 1px solid var(--primary-light);
+        }
+
+        .status.success {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            color: #155724;
+            border: 1px solid var(--success);
+        }
+
+        .status.error {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            color: #721c24;
+            border: 1px solid var(--accent);
+        }
+
+        .status-icon {
+            display: inline-block;
+            margin-right: 8px;
+        }
+
+        /* Loading Animation */
+        .spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--primary-light);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--gray-600);
+            font-size: 0.85rem;
+        }
+
+        .footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .header {
+                padding: 30px 16px;
+            }
+
+            .logo {
+                font-size: 2rem;
+            }
+
+            .container {
+                padding: 0 16px;
+            }
+
+            .card {
+                padding: 24px;
+            }
+
+            .month-selectors {
+                flex-direction: column;
+            }
+
+            .auth-tabs {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">Exam<span>Online</span></div>
+            <p class="tagline">AWS Budget Breach Analysis Tool</p>
+            <span class="header-badge">📊 Word Report Generator</span>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Info Card -->
+        <div class="card">
+            <div class="info-box">
+                <p>
+                    <strong>Purpose:</strong> This tool generates a comprehensive Word document 
+                    analyzing AWS costs when the <strong>daily budget</strong> has been exceeded. 
+                    It analyzes the last 14 days of spending, identifies cost drivers, provides 
+                    root cause analysis, and offers actionable recommendations.
+                </p>
+            </div>
+            <div class="warning-box">
+                <p>
+                    <strong>⏰ Important:</strong> Run this tool <strong>24 hours after</strong> 
+                    the daily budget breach notification. This allows AWS Cost Explorer 
+                    data to fully populate for accurate analysis.
+                </p>
+            </div>
+        </div>
+
+        <!-- Budget Information -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon">💰</div>
+                <div>
+                    <div class="card-title">Daily Budget Configuration</div>
+                    <div class="card-subtitle">Enter your daily budget threshold and breach date</div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="dailyBudget">Daily Budget Amount (USD) <span class="required">*</span></label>
+                <input type="number" id="dailyBudget" placeholder="100" step="0.01" min="0" value="100" aria-label="Daily budget amount in USD">
+                <small style="color: var(--gray-600); font-size: 0.85rem;">Default: $100/day</small>
+            </div>
+
+            <div class="form-group">
+                <label for="breachDate">Breach Date <span class="required">*</span></label>
+                <input type="date" id="breachDate" aria-label="Date when budget was exceeded">
+                <small style="color: var(--gray-600); font-size: 0.85rem;">The date when daily spending exceeded the budget</small>
+            </div>
+        </div>
+
+        <!-- Authentication -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon">🔐</div>
+                <div>
+                    <div class="card-title">AWS Authentication</div>
+                    <div class="card-subtitle">Provide credentials to access Cost Explorer</div>
+                </div>
+            </div>
+
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchAuth('credentials')">
+                    AWS Credentials
+                </button>
+                <button class="auth-tab" onclick="switchAuth('role')">
+                    IAM Role (Cross-Account)
+                </button>
+            </div>
+
+            <div id="credentialsAuth" class="auth-content active">
+                <div class="form-group">
+                    <label>AWS Access Key ID <span class="required">*</span></label>
+                    <input type="text" id="accessKeyId" placeholder="AKIAIOSFODNN7EXAMPLE">
+                </div>
+                <div class="form-group">
+                    <label>AWS Secret Access Key <span class="required">*</span></label>
+                    <input type="password" id="secretAccessKey" placeholder="wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY">
+                </div>
+            </div>
+
+            <div id="roleAuth" class="auth-content">
+                <div class="info-box">
+                    <p>
+                        <strong>Cross-Account Access:</strong> If the AWS account is in a different 
+                        account, deploy the IAM role using the CloudFormation template, then enter 
+                        the Role ARN below.
+                    </p>
+                </div>
+                <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                    <button class="btn btn-secondary btn-download" onclick="downloadTemplate()">
+                        📥 Download Template
+                    </button>
+                    <button class="btn btn-secondary btn-download" onclick="downloadInstructions()">
+                        📄 Setup Guide
+                    </button>
+                </div>
+                <div class="form-group">
+                    <label>Role ARN <span class="required">*</span></label>
+                    <input type="text" id="roleArn" placeholder="arn:aws:iam::123456789012:role/ExamOnlineCostAnalysisRole">
+                </div>
+            </div>
+        </div>
+
+        <!-- Generate Report -->
+        <div class="card">
+            <button class="btn btn-primary btn-generate" onclick="generateReport()">
+                📊 Generate Budget Breach Report
+            </button>
+            <div id="status" class="status"></div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>ExamOnline Budget Breach Analysis Tool</p>
+        <p>Generates comprehensive Word reports for AWS cost increase analysis</p>
+    </footer>
+
+    <script>
+        const API_ENDPOINT = 'PLACEHOLDER_API_ENDPOINT';
+
+        // Initialize the page
+        function initializePage() {
+            // Set default breach date to yesterday (24 hours after breach allows data to populate)
+            const yesterday = new Date();
+            yesterday.setDate(yesterday.getDate() - 1);
+            document.getElementById('breachDate').value = yesterday.toISOString().split('T')[0];
+        }
+
+        // Switch authentication method
+        function switchAuth(method) {
+            document.querySelectorAll('.auth-tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.auth-content').forEach(content => content.classList.remove('active'));
+
+            if (method === 'credentials') {
+                document.querySelector('.auth-tab:first-child').classList.add('active');
+                document.getElementById('credentialsAuth').classList.add('active');
+            } else {
+                document.querySelector('.auth-tab:last-child').classList.add('active');
+                document.getElementById('roleAuth').classList.add('active');
+            }
+        }
+
+        // Show status message
+        function showStatus(type, message) {
+            const status = document.getElementById('status');
+            status.className = `status show ${type}`;
+            
+            let icon = '';
+            if (type === 'loading') icon = '<span class="spinner"></span>';
+            else if (type === 'success') icon = '<span class="status-icon">✅</span>';
+            else if (type === 'error') icon = '<span class="status-icon">❌</span>';
+            
+            status.innerHTML = icon + message;
+        }
+
+        // Generate report
+        async function generateReport() {
+            const dailyBudget = parseFloat(document.getElementById('dailyBudget').value) || 100;
+            const breachDate = document.getElementById('breachDate').value;
+            
+            // Validate breach date
+            if (!breachDate) {
+                showStatus('error', 'Please select the breach date.');
+                return;
+            }
+
+            // Validate breach date is not in the future
+            const breachDateTime = new Date(breachDate);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            if (breachDateTime > today) {
+                showStatus('error', 'Breach date cannot be in the future.');
+                return;
+            }
+
+            // Build request
+            const isRoleAuth = document.getElementById('roleAuth').classList.contains('active');
+            let requestBody = {
+                dailyBudget: dailyBudget,
+                breachDate: breachDate
+            };
+
+            if (isRoleAuth) {
+                const roleArn = document.getElementById('roleArn').value.trim();
+                if (!roleArn || !roleArn.startsWith('arn:aws:iam::')) {
+                    showStatus('error', 'Please enter a valid IAM Role ARN.');
+                    return;
+                }
+                requestBody.roleArn = roleArn;
+            } else {
+                const accessKeyId = document.getElementById('accessKeyId').value.trim();
+                const secretAccessKey = document.getElementById('secretAccessKey').value.trim();
+                
+                if (!accessKeyId || !secretAccessKey) {
+                    showStatus('error', 'Please enter AWS Access Key ID and Secret Access Key.');
+                    return;
+                }
+                requestBody.accessKeyId = accessKeyId;
+                requestBody.secretAccessKey = secretAccessKey;
+            }
+
+            showStatus('loading', 'Generating daily budget breach analysis report with charts... This may take 1-2 minutes.');
+
+            try {
+                const response = await fetch(API_ENDPOINT, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(requestBody)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    // Download the Word document
+                    const blob = base64ToBlob(
+                        data.file, 
+                        'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+                    );
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = data.filename;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+
+                    showStatus('success', `Report generated successfully! File: ${data.filename}`);
+                } else {
+                    showStatus('error', `Error: ${data.message || 'Failed to generate report'}`);
+                }
+            } catch (error) {
+                showStatus('error', `Error: ${error.message}`);
+            }
+        }
+
+        // Convert base64 to blob
+        function base64ToBlob(base64, type) {
+            const binary = atob(base64);
+            const array = new Uint8Array(binary.length);
+            for (let i = 0; i < binary.length; i++) {
+                array[i] = binary.charCodeAt(i);
+            }
+            return new Blob([array], { type });
+        }
+
+        // Download CloudFormation template
+        async function downloadTemplate() {
+            try {
+                const response = await fetch('target-account-role.yaml');
+                const template = await response.text();
+                const blob = new Blob([template], { type: 'text/yaml' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'examonline-cost-analysis-role.yaml';
+                a.click();
+                URL.revokeObjectURL(url);
+            } catch (error) {
+                alert('Failed to download template: ' + error.message);
+            }
+        }
+
+        // Download setup instructions
+        function downloadInstructions() {
+            const instructions = `# ExamOnline Cost Analysis Role Setup Guide
+
+## Prerequisites
+- AWS Console access with administrator permissions
+- Target AWS account ID where costs need to be analyzed
+
+## Option 1: Deploy Using CloudFormation (Recommended)
+
+1. Download the CloudFormation template (examonline-cost-analysis-role.yaml)
+2. Sign in to AWS Console in the target account
+3. Go to CloudFormation > Create Stack > Upload a template file
+4. Upload the downloaded template
+5. Stack name: examonline-cost-analysis-role
+6. Enter the Trusted Account ID when prompted
+7. Acknowledge IAM resource creation
+8. Create stack and wait for completion
+9. Copy the Role ARN from the Outputs tab
+
+## Option 2: Manual IAM Role Creation
+
+### Step 1: Create IAM Role
+
+1. Go to IAM > Roles > Create role
+2. Select "AWS account" as trusted entity
+3. Choose "Another AWS account"
+4. Enter the Trusted Account ID
+5. Click Next
+
+### Step 2: Add Permissions
+
+Create an inline policy with the following JSON:
+
+\`\`\`json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": [
+                "ce:GetCostAndUsage",
+                "ce:GetCostForecast"
+            ],
+            "Resource": "*"
+        }
+    ]
+}
+\`\`\`
+
+### Step 3: Name and Create
+
+1. Role name: ExamOnlineCostAnalysisRole
+2. Description: Read-only role for ExamOnline budget breach analysis
+3. Create role
+
+### Step 4: Get Role ARN
+
+Copy the Role ARN from the role details page.
+Format: arn:aws:iam::ACCOUNT_ID:role/ExamOnlineCostAnalysisRole
+
+## Important Notes
+
+- The role grants read-only access to AWS Cost Explorer
+- Ensure Cost Explorer is enabled in the target account
+- Role ARN format: arn:aws:iam::123456789012:role/ExamOnlineCostAnalysisRole
+`;
+
+            const blob = new Blob([instructions], { type: 'text/markdown' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'examonline-setup-guide.md';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', initializePage);
+    </script>
+</body>
+</html>
